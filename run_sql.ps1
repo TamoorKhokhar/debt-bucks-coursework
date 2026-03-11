@@ -1,18 +1,3 @@
-<#
-.SYNOPSIS
-  Run the project's SQL files in order to create and populate the SQLite database.
-
-.DESCRIPTION
-  This script runs `sql/schema.sql`, `sql/seed_data.sql`, `sql/crud_operations.sql`,
-  and `sql/analytics_queries.sql` against `debt_management.db` in the repository root.
-
-.PARAMETER Force
-  If specified, remove any existing `debt_management.db` before running.
-
-.EXAMPLE
-  PowerShell -ExecutionPolicy Bypass -File .\run_sql.ps1 -Force
-#>
-
 [CmdletBinding()]
 param(
     [switch]$Force
@@ -26,7 +11,6 @@ $dbPath = Join-Path $scriptDir 'debt_management.db'
 
 Write-Info "Repository root: $scriptDir"
 
-# Check sqlite3 is available
 $sqliteCmd = Get-Command sqlite3 -ErrorAction SilentlyContinue
 if (-not $sqliteCmd) {
     Write-Host ''

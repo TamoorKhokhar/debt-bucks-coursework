@@ -1,19 +1,11 @@
--- ============================================================================
--- UK DEBT MANAGEMENT SYSTEM - DATABASE SCHEMA (DDL)
--- ============================================================================
--- Purpose: Relational database schema for debt collection and advice services
--- Target: SQLite 3 (Standard SQL)
--- Author: Database Systems Coursework
--- ============================================================================
 
--- Enable foreign key support
 PRAGMA foreign_keys = ON;
 
--- Drop existing views
+
 DROP VIEW IF EXISTS vw_active_debts;
 DROP VIEW IF EXISTS vw_debtor_summary;
 
--- Drop existing tables if recreating (careful in production!)
+
 DROP TABLE IF EXISTS AuditEvent;
 DROP TABLE IF EXISTS Communication;
 DROP TABLE IF EXISTS Payment;
@@ -23,10 +15,7 @@ DROP TABLE IF EXISTS Creditor;
 DROP TABLE IF EXISTS Debtor;
 DROP TABLE IF EXISTS UserAccount;
 
--- ============================================================================
--- TABLE: UserAccount
--- Purpose: Store caseworker/staff accounts for access control and audit
--- ============================================================================
+
 
 
 
@@ -41,11 +30,7 @@ CREATE TABLE UserAccount (
 
 CREATE INDEX idx_username ON UserAccount(username);
 
--- ============================================================================
--- TABLE: Debtor
--- Purpose: Store individual debtor (consumer) personal and contact information
--- Note: GDPR compliance requires minimal data and consent tracking
--- ============================================================================
+
 
 
 
@@ -69,10 +54,6 @@ CREATE TABLE Debtor (
 CREATE INDEX idx_postcode ON Debtor(postcode);
 CREATE INDEX idx_vulnerable ON Debtor(vulnerable_flag);
 
--- ============================================================================
--- TABLE: Creditor
--- Purpose: Store creditor/lender organization details
--- ============================================================================
 
 
 CREATE TABLE Creditor (
@@ -82,11 +63,6 @@ CREATE TABLE Creditor (
   created_at TEXT DEFAULT (datetime('now'))
 );
 
--- ============================================================================
--- TABLE: Debt
--- Purpose: Store individual debt obligations with current status and balance
--- Relationships: Each debt belongs to one debtor and one creditor
--- ============================================================================
 
 CREATE TABLE Debt (
   debt_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -111,10 +87,6 @@ CREATE INDEX idx_debt_debtor ON Debt(debtor_id);
 CREATE INDEX idx_debt_creditor ON Debt(creditor_id);
 CREATE INDEX idx_debt_status ON Debt(status);
 
--- ============================================================================
--- TABLE: RepaymentPlan
--- Purpose: Store agreed repayment schedules for debts
--- ============================================================================
 
 CREATE TABLE RepaymentPlan (
   plan_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -135,10 +107,6 @@ CREATE TABLE RepaymentPlan (
 CREATE INDEX idx_plan_debt ON RepaymentPlan(debt_id);
 CREATE INDEX idx_plan_next_due ON RepaymentPlan(next_due_date);
 
--- ============================================================================
--- TABLE: Payment
--- Purpose: Record all payment transactions and attempts
--- ============================================================================
 
 
 CREATE TABLE Payment (
@@ -162,11 +130,6 @@ CREATE INDEX idx_payment_plan ON Payment(plan_id);
 CREATE INDEX idx_payment_date ON Payment(payment_date);
 CREATE INDEX idx_payment_status ON Payment(status);
 
--- ============================================================================
--- TABLE: Communication
--- Purpose: Log all debtor communications (calls, emails, SMS, letters)
--- Note: Essential for compliance and dispute resolution
--- ============================================================================
 
 CREATE TABLE Communication (
   comm_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -188,11 +151,6 @@ CREATE INDEX idx_comm_debtor ON Communication(debtor_id);
 CREATE INDEX idx_comm_debt ON Communication(debt_id);
 CREATE INDEX idx_comm_timestamp ON Communication(timestamp);
 
--- ============================================================================
--- TABLE: AuditEvent
--- Purpose: Immutable audit trail for all critical operations
--- Note: Append-only for regulatory compliance
--- ============================================================================
 
 
 CREATE TABLE AuditEvent (
@@ -210,11 +168,7 @@ CREATE INDEX idx_audit_event_type ON AuditEvent(event_type);
 CREATE INDEX idx_audit_entity ON AuditEvent(entity_type, entity_id);
 CREATE INDEX idx_audit_timestamp ON AuditEvent(timestamp);
 
--- ============================================================================
--- VIEWS: Pre-defined analytical views for common queries
--- ============================================================================
 
--- View: Active debts with debtor details
 CREATE VIEW vw_active_debts AS
 SELECT 
   d.debt_id,
@@ -234,7 +188,6 @@ JOIN Debtor db ON d.debtor_id = db.debtor_id
 JOIN Creditor c ON d.creditor_id = c.creditor_id
 WHERE d.status = 'active';
 
--- View: Debtor summary with total outstanding
 CREATE VIEW vw_debtor_summary AS
 SELECT 
   db.debtor_id,
@@ -251,11 +204,7 @@ FROM Debtor db
 LEFT JOIN Debt d ON db.debtor_id = d.debtor_id AND d.status = 'active'
 GROUP BY db.debtor_id;
 
--- ============================================================================
--- TRIGGERS: Automated data integrity and audit logging
--- ============================================================================
 
--- Trigger: Log debt creation
 CREATE TRIGGER trg_debt_insert_audit
 AFTER INSERT ON Debt
 FOR EACH ROW
@@ -264,7 +213,6 @@ BEGIN
   VALUES ('create', 'Debt', NEW.debt_id, NULL, 'New debt created: £' || printf('%.2f', NEW.original_balance));
 END;
 
--- Trigger: Log debt updates (balance changes)
 CREATE TRIGGER trg_debt_update_audit
 AFTER UPDATE ON Debt
 FOR EACH ROW
@@ -275,7 +223,6 @@ BEGIN
           'Balance changed from £' || printf('%.2f', OLD.outstanding_balance) || ' to £' || printf('%.2f', NEW.outstanding_balance));
 END;
 
--- Trigger: Prevent deletion of debts with payment history
 CREATE TRIGGER trg_debt_delete_check
 BEFORE DELETE ON Debt
 FOR EACH ROW
@@ -284,17 +231,7 @@ BEGIN
   SELECT RAISE(ABORT, 'Cannot delete debt with existing payment history');
 END;
 
--- ============================================================================
--- ADDITIONAL COMPOSITE INDEXES for query performance
--- ============================================================================
 CREATE INDEX idx_debt_debtor_status ON Debt(debtor_id, status);
 CREATE INDEX idx_payment_debt_status ON Payment(debt_id, status);
 CREATE INDEX idx_comm_debtor_timestamp ON Communication(debtor_id, timestamp);
 
--- ============================================================================
--- COMMENTS: Document the schema
--- ============================================================================
--- Note: Schema uses standard SQL compatible with SQLite 3
--- All tables use INTEGER PRIMARY KEY AUTOINCREMENT for auto-incrementing IDs
--- Dates/timestamps stored as TEXT in ISO 8601 format
--- REAL used for monetary values (production would use fixed-point)

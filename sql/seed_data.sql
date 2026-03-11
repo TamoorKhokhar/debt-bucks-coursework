@@ -1,14 +1,4 @@
--- ============================================================================
--- UK DEBT MANAGEMENT SYSTEM - SAMPLE DATA (DML)
--- ============================================================================
--- Purpose: Insert realistic test data based on UK debt statistics
--- Context: Simulates a debt advice service managing ~50 debtors
--- Data Source: UK debt statistics (8M+ over-indebted adults, avg £16k debt)
--- ============================================================================
 
--- ============================================================================
--- 1. USER ACCOUNTS (Caseworkers and Staff)
--- ============================================================================
 INSERT INTO UserAccount (username, role, display_name) VALUES
 ('alice.smith', 'caseworker', 'Alice Smith');
 INSERT INTO UserAccount (username, role, display_name) VALUES
@@ -20,9 +10,6 @@ INSERT INTO UserAccount (username, role, display_name) VALUES
 INSERT INTO UserAccount (username, role, display_name) VALUES
 ('system', 'system', 'System User');
 
--- ============================================================================
--- 2. CREDITORS (UK Consumer Lenders)
--- ============================================================================
 INSERT INTO Creditor (name, contact) VALUES ('Barclaycard', 'collections@barclaycard.co.uk');
 INSERT INTO Creditor (name, contact) VALUES ('Capital One UK', 'support@capitalone.co.uk');
 INSERT INTO Creditor (name, contact) VALUES ('Provident Financial', 'contact@provident.co.uk');
@@ -34,19 +21,13 @@ INSERT INTO Creditor (name, contact) VALUES ('Tesco Bank', 'support@tescobank.co
 INSERT INTO Creditor (name, contact) VALUES ('Santander UK', 'help@santander.co.uk');
 INSERT INTO Creditor (name, contact) VALUES ('Metro Bank', 'info@metrobank.co.uk');
 
--- ============================================================================
--- 3. DEBTORS (UK Consumers with Debt Issues)
--- ============================================================================
--- Note: Based on realistic UK demographics and debt profiles
 
--- High-risk vulnerable debtors (low income, high debt)
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
 ('John', 'Smith', '1985-03-15', 'SW1A 1AA', '07700900001', 'john.smith@example.com', 'low', 1, 1);
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
 ('Mohammed', 'Khan', '1978-11-03', 'B1 1BB', '07700900002', 'mo.khan@example.com', 'low', 1, 1);
 
 
--- Medium-risk debtors
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
 ('Sarah', 'Johnson', '1992-07-22', 'M1 1AD', '07700900006', 'sarah.j@example.com', 'medium', 0, 1);
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
@@ -55,14 +36,12 @@ INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_b
 ('Aisha', 'Patel', '1990-01-20', 'E1 6AN', '07700900008', 'aisha.p@example.com', 'medium', 0, 1);
 
 
--- Lower-risk debtors (higher income)
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
 ('Lisa', 'Anderson', '1995-04-17', 'NE1 1EE', '07700900011', 'lisa.a@example.com', 'high', 0, 1);
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
 ('Robert', 'Thomas', '1989-09-05', 'CB2 1TN', '07700900012', 'robert.t@example.com', 'high', 0, 1);
 
 
--- Additional debtors for statistical validity
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
 ('Michael', 'Davis', '1986-02-14', 'SE1 9SG', '07700900014', 'michael.d@example.com', 'low', 0, 1);
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
@@ -70,12 +49,7 @@ INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_b
 INSERT INTO Debtor (first_name, last_name, dob, postcode, phone, email, income_band, vulnerable_flag, consent_data_processing) VALUES
 ('Matthew', 'Walker', '1984-08-03', 'SO14 0AA', '07700900020', 'matthew.w@example.com', 'high', 0, 1);
 
--- ============================================================================
--- 4. DEBTS (Individual Debt Obligations)
--- ============================================================================
--- Note: Outstanding balances range from £500 to £35,000 (realistic UK range)
 
--- High-balance vulnerable debtors
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (1, 1, 12000.00, 10500.00, 0.1890, 'active', '2023-06-15');
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
@@ -87,7 +61,6 @@ INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance,
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (3, 1, 22000.00, 19500.00, 0.1750, 'active', '2022-05-12');
 
--- Medium-balance debtors
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (6, 1, 5500.00, 4200.00, 0.1790, 'active', '2023-07-11');
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
@@ -95,7 +68,6 @@ INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance,
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (7, 2, 6800.00, 5900.00, 0.1995, 'active', '2023-05-20');
 
--- Lower-balance higher-income debtors
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (11, 7, 2800.00, 2100.00, 0.1650, 'active', '2024-03-10');
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
@@ -103,7 +75,6 @@ INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance,
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (13, 10, 4200.00, 3700.00, 0.0899, 'active', '2024-01-05');
 
--- Additional debts for complexity
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (14, 4, 11200.00, 10100.00, 0.3950, 'active', '2023-06-22');
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
@@ -114,7 +85,6 @@ INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance,
 (16, 2, 13500.00, 12200.00, 0.1995, 'active', '2023-02-28');
 
 
--- Some settled debts for historical data
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (6, 9, 2500.00, 0.00, 0.0799, 'settled', '2022-08-15');
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
@@ -122,12 +92,7 @@ INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance,
 INSERT INTO Debt (debtor_id, creditor_id, original_balance, outstanding_balance, interest_rate, status, opened_date) VALUES
 (12, 2, 2200.00, 0.00, 0.1995, 'settled', '2023-06-22');
 
--- ============================================================================
--- 5. REPAYMENT PLANS
--- ============================================================================
--- Note: Plans vary by income and outstanding balance
 
--- Active plans for vulnerable/low-income debtors (smaller payments)
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
 (1, 150.00, 'monthly', '2026-03-15', 'active', 1);
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
@@ -149,7 +114,6 @@ INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, sta
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
 (10, 90.00, 'monthly', '2026-03-08', 'active', 3);
 
--- Plans for medium-income debtors
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
 (11, 180.00, 'monthly', '2026-03-11', 'active', 1);
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
@@ -167,7 +131,6 @@ INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, sta
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
 (18, 180.00, 'monthly', '2026-03-22', 'active', 3);
 
--- Plans for higher-income debtors (larger payments)
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
 (19, 300.00, 'monthly', '2026-03-10', 'active', 1);
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
@@ -175,7 +138,6 @@ INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, sta
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
 (21, 400.00, 'monthly', '2026-03-05', 'active', 3);
 
--- Additional plans
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
 (22, 180.00, 'monthly', '2026-03-22', 'active', 1);
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
@@ -193,12 +155,7 @@ INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, sta
 INSERT INTO RepaymentPlan (debt_id, agreed_amount, frequency, next_due_date, status, created_by) VALUES
 (29, 400.00, 'monthly', '2026-03-20', 'active', 1);
 
--- ============================================================================
--- 6. PAYMENTS (Transaction History)
--- ============================================================================
--- Note: Mix of successful and failed payments (realistic ~85% success rate)
 
--- Recent successful payments
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (1, 1, 150.00, '2026-02-15', 'bank_transfer', 'success', 'TXN001234');
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
@@ -212,7 +169,6 @@ INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, ext
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (5, 5, 250.00, '2026-02-12', 'standing_order', 'success', 'TXN001256');
 
--- Failed payments (payment bounce/insufficient funds)
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (6, 6, 180.00, '2026-02-22', 'direct_debit', 'failed', 'TXN001277');
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
@@ -220,7 +176,6 @@ INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, ext
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (8, 8, 160.00, '2026-02-14', 'debit_card', 'failed', 'TXN001270');
 
--- Older payment history
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (1, 1, 150.00, '2025-12-15', 'bank_transfer', 'success', 'TXN000891');
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
@@ -236,7 +191,6 @@ INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, ext
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (5, 5, 250.00, '2025-12-12', 'standing_order', 'success', 'TXN000867');
 
--- Medium-income debtor payments
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (11, 11, 180.00, '2026-02-11', 'standing_order', 'success', 'TXN001248');
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
@@ -246,7 +200,6 @@ INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, ext
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (14, 14, 220.00, '2026-02-12', 'debit_card', 'success', 'TXN001259');
 
--- High-income debtor payments (consistent)
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (19, 19, 300.00, '2026-02-10', 'standing_order', 'success', 'TXN001246');
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
@@ -254,7 +207,6 @@ INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, ext
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (21, 21, 400.00, '2026-02-05', 'standing_order', 'success', 'TXN001230');
 
--- Additional payment attempts
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (15, 15, 140.00, '2025-12-28', 'direct_debit', 'failed', 'TXN000958');
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
@@ -274,12 +226,7 @@ INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, ext
 INSERT INTO Payment (debt_id, plan_id, amount, payment_date, method, status, external_ref) VALUES
 (27, 27, 220.00, '2026-02-15', 'standing_order', 'success', 'TXN001272');
 
--- ============================================================================
--- 7. COMMUNICATIONS (Debtor Contact Log)
--- ============================================================================
--- Note: Regulatory requirement to log all debtor contact
 
--- Recent communications with vulnerable debtors
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (1, 1, 'phone', 'outbound', 'Discussed repayment plan adjustment due to reduced hours', '2026-02-20 10:30:00', 1);
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
@@ -293,7 +240,6 @@ INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, time
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (5, 9, 'phone', 'outbound', 'Welfare check - vulnerable debtor', '2026-02-12 15:30:00', 3);
 
--- Standard communications
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (6, 11, 'email', 'outbound', 'Monthly statement sent', '2026-02-01 08:00:00', 5);
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
@@ -303,7 +249,6 @@ INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, time
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (9, 16, 'email', 'outbound', 'Request for updated income/expenditure', '2026-02-10 10:15:00', 3);
 
--- Failed payment follow-ups
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (6, 6, 'phone', 'outbound', 'Follow-up on failed payment - arranged retry', '2026-02-23 11:00:00', 1);
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
@@ -311,7 +256,6 @@ INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, time
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (8, 8, 'email', 'outbound', 'Alternative payment arrangement offered', '2026-02-15 09:45:00', 1);
 
--- Older communications
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (1, 1, 'phone', 'outbound', 'Initial debt advice consultation', '2025-11-10 10:00:00', 1);
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
@@ -319,16 +263,11 @@ INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, time
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (3, 5, 'phone', 'inbound', 'Debtor requested plan review', '2025-12-05 11:20:00', 3);
 
--- High-income debtor communications (minimal - plans working well)
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (11, 19, 'email', 'outbound', 'Annual review reminder', '2026-01-05 09:00:00', 5);
 INSERT INTO Communication (debtor_id, debt_id, channel, direction, summary, timestamp, user_id) VALUES
 (12, 20, 'email', 'outbound', 'Payment confirmation', '2026-02-14 12:00:00', 5);
 
--- ============================================================================
--- 8. AUDIT EVENTS (Sample audit trail)
--- ============================================================================
--- Note: Triggers will auto-populate most audit events; these are manual entries
 INSERT INTO AuditEvent (event_type, entity_type, entity_id, user_id, details) VALUES
 ('system', 'Database', NULL, 5, 'Database initialized with sample data');
 INSERT INTO AuditEvent (event_type, entity_type, entity_id, user_id, details) VALUES
@@ -344,11 +283,7 @@ INSERT INTO AuditEvent (event_type, entity_type, entity_id, user_id, details) VA
 INSERT INTO AuditEvent (event_type, entity_type, entity_id, user_id, details) VALUES
 ('export', 'Report', NULL, 4, 'Auditor exported payment data for Q4 2025');
 
--- ============================================================================
--- VERIFICATION QUERIES (Run these to confirm data loaded correctly)
--- ============================================================================
 
--- Summary statistics
 SELECT 'Total Debtors' AS Metric, COUNT(*) AS Value FROM Debtor
 UNION ALL
 SELECT 'Total Debts', COUNT(*) FROM Debt

@@ -1,15 +1,5 @@
--- ============================================================================
--- UK DEBT MANAGEMENT SYSTEM - ANALYTICS & DECISION SUPPORT QUERIES
--- ============================================================================
--- Purpose: Demonstrate data insights and decision-making capabilities
--- Context: Queries used by caseworkers, managers, and auditors
--- ============================================================================
 
--- ============================================================================
--- SECTION 1: DESCRIPTIVE ANALYTICS (What happened?)
--- ============================================================================
 
--- Query 1.1: Total outstanding debt by debtor (prioritization)
 SELECT '1.1: TOTAL OUTSTANDING BY DEBTOR (Top 10)' AS Query_Title;
 
 SELECT 
@@ -27,7 +17,6 @@ GROUP BY d.debtor_id
 ORDER BY SUM(de.outstanding_balance) DESC
 LIMIT 10;
 
--- Query 1.2: Payment collection success rate (last 90 days)
 SELECT '1.2: PAYMENT SUCCESS RATE (Last 90 Days)' AS Query_Title;
 
 SELECT 
@@ -40,7 +29,6 @@ SELECT
 FROM Payment
 WHERE payment_date >= date('now', '-90 days');
 
--- Query 1.3: Creditor portfolio summary (for reporting)
 SELECT '1.3: CREDITOR PORTFOLIO SUMMARY' AS Query_Title;
 
 SELECT 
@@ -56,7 +44,6 @@ GROUP BY c.creditor_id
 HAVING COUNT(d.debt_id) > 0
 ORDER BY SUM(d.outstanding_balance) DESC;
 
--- Query 1.4: Payment method analysis
 SELECT '1.4: PAYMENT METHOD PREFERENCES' AS Query_Title;
 
 SELECT 
@@ -70,7 +57,6 @@ WHERE payment_date >= date('now', '-180 days')
 GROUP BY method
 ORDER BY COUNT(*) DESC;
 
--- Query 1.5: Monthly collection trends
 SELECT '1.5: MONTHLY COLLECTION TREND (Last 6 Months)' AS Query_Title;
 
 SELECT 
@@ -84,11 +70,8 @@ WHERE payment_date >= date('now', '-6 months')
 GROUP BY strftime('%Y-%m', payment_date)
 ORDER BY 'Month' DESC;
 
--- ============================================================================
--- SECTION 2: DIAGNOSTIC ANALYTICS (Why did it happen?)
--- ============================================================================
 
--- Query 2.1: Failed payments analysis (identify patterns)
+
 SELECT '2.1: FAILED PAYMENTS ANALYSIS' AS Query_Title;
 
 SELECT 
@@ -108,7 +91,6 @@ GROUP BY d.debtor_id
 HAVING COUNT(p.payment_id) >= 1
 ORDER BY COUNT(p.payment_id) DESC;
 
--- Query 2.2: Repayment plan compliance analysis
 SELECT '2.2: REPAYMENT PLAN COMPLIANCE' AS Query_Title;
 
 SELECT 
@@ -132,7 +114,6 @@ WHERE rp.status = 'active'
 GROUP BY rp.plan_id
 ORDER BY COUNT(p.payment_id) ASC;
 
--- Query 2.3: Vulnerable debtor outcomes
 SELECT '2.3: VULNERABLE DEBTOR OUTCOMES' AS Query_Title;
 
 SELECT 
@@ -151,11 +132,7 @@ WHERE d.vulnerable_flag = 1
 GROUP BY d.debtor_id
 ORDER BY SUM(de.outstanding_balance) DESC;
 
--- ============================================================================
--- SECTION 3: PREDICTIVE ANALYTICS (What might happen?)
--- ============================================================================
 
--- Query 3.1: At-risk debtors (likely to default)
 SELECT '3.1: HIGH-RISK DEBTORS (Likely to Default)' AS Query_Title;
 
 SELECT 
@@ -183,7 +160,6 @@ ORDER BY
     END,
     SUM(de.outstanding_balance) DESC;
 
--- Query 3.2: Projected collections (next 30 days)
 SELECT '3.2: PROJECTED COLLECTIONS (Next 30 Days)' AS Query_Title;
 
 SELECT 
@@ -200,11 +176,7 @@ WHERE rp.status = 'active'
 GROUP BY rp.next_due_date
 ORDER BY rp.next_due_date;
 
--- ============================================================================
--- SECTION 4: PRESCRIPTIVE ANALYTICS (What should we do?)
--- ============================================================================
 
--- Query 4.1: PRIORITY ACTION LIST - Vulnerable debtors needing urgent contact
 SELECT '4.1: URGENT - Vulnerable Debtors Needing Contact' AS Query_Title;
 
 SELECT 
@@ -226,7 +198,6 @@ HAVING MAX(c.timestamp) IS NULL
 ORDER BY COALESCE(CAST(julianday('now') - julianday(MAX(c.timestamp)) AS INTEGER), 999) DESC
 LIMIT 10;
 
--- Query 4.2: PRIORITY ACTION LIST - Repayment plans requiring review
 SELECT '4.2: URGENT - Plans Requiring Review/Adjustment' AS Query_Title;
 
 SELECT 
@@ -264,7 +235,6 @@ ORDER BY
     de.outstanding_balance DESC
 LIMIT 10;
 
--- Query 4.3: PRIORITY ACTION LIST - Failed payments requiring follow-up
 SELECT '4.3: URGENT - Failed Payments Requiring Follow-Up' AS Query_Title;
 
 SELECT 
@@ -294,7 +264,6 @@ WHERE p.status = 'failed'
 ORDER BY c.comm_id IS NULL DESC, p.payment_date DESC
 LIMIT 15;
 
--- Query 4.4: Caseworker workload distribution
 SELECT '4.4: CASEWORKER WORKLOAD ANALYSIS' AS Query_Title;
 
 SELECT 
@@ -313,11 +282,8 @@ WHERE u.role = 'caseworker'
 GROUP BY u.user_id
 ORDER BY COUNT(DISTINCT rp.plan_id) DESC;
 
--- ============================================================================
--- SECTION 5: REGULATORY & COMPLIANCE REPORTING
--- ============================================================================
 
--- Query 5.1: GDPR compliance - Data subject access requests
+
 SELECT '5.1: GDPR - Data Subject Summary (Debtor ID 1)' AS Query_Title;
 
 SELECT 'Personal Data' AS Category, COUNT(*) AS Records FROM Debtor WHERE debtor_id = 1
@@ -330,7 +296,6 @@ SELECT 'Communications', COUNT(*) FROM Communication WHERE debtor_id = 1
 UNION ALL
 SELECT 'Audit Events', COUNT(*) FROM AuditEvent WHERE entity_type = 'Debtor' AND entity_id = 1;
 
--- Query 5.2: Audit trail for regulatory review
 SELECT '5.2: AUDIT TRAIL (Last 30 Days)' AS Query_Title;
 
 SELECT 
@@ -346,7 +311,6 @@ WHERE ae.timestamp >= date('now', '-30 days')
 ORDER BY ae.timestamp DESC
 LIMIT 20;
 
--- Query 5.3: FCA reporting - Vulnerable customer handling
 SELECT '5.3: FCA - Vulnerable Customer Oversight' AS Query_Title;
 
 SELECT 
@@ -363,9 +327,6 @@ LEFT JOIN Communication c ON c.debtor_id = d.debtor_id
     AND c.timestamp >= date('now', '-30 days')
 WHERE d.vulnerable_flag = 1;
 
--- ============================================================================
--- END OF ANALYTICS QUERIES
--- ============================================================================
 
 SELECT '✓ Analytics and decision support queries complete!' AS Status;
 SELECT 'These queries provide insights for caseworkers, managers, and regulators' AS Purpose;
